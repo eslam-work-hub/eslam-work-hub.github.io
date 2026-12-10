@@ -85,12 +85,22 @@ footer{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 40px;colo
   .plist .arrow{display:none}
 }
 
+
+.head-top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0}
+.lang{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd7df;background:#fff;
+  color:#14314f;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px}
+.lang:hover{text-decoration:none;border-color:#14314f}
+html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Kufi Arabic",Arial,sans-serif;line-height:1.85}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] .badge{letter-spacing:0}
+html[dir="rtl"] ul.bul{padding-left:0;padding-right:18px}
+html[dir="rtl"] .plist .arrow{transform:scaleX(-1)}
+html[dir="rtl"] .phero h1{font-size:29px}
 </style>
 </head>
 <body>
 
 <header class="phero"><div class="wrap">
-  <div class="crumb"><a href="index.html">&larr; Eslam Abdelhamid &middot; CV</a></div>
+  <div class="head-top"><a class="lang" href="ar-schoolcall.html" lang="ar">العربية</a></div><div class="crumb"><a href="index.html">&larr; Eslam Abdelhamid &middot; CV</a></div>
   <h1>SchoolCall</h1>
   <p class="sub" style="margin:0 0 10px">Staff paging and messaging app for schools.</p>
   <span class="badge done">&#10003; Completed <span class="ar">&middot; تم الانتهاء منه</span></span>
