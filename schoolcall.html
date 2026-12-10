@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchoolCall - Eslam Abdelhamid</title>
+<meta name="description" content="Staff paging and messaging app for schools.">
+<meta name="author" content="Eslam Abdelhamid">
+<meta property="og:title" content="SchoolCall - Eslam Abdelhamid">
+<meta property="og:description" content="Staff paging and messaging app for schools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eslam-work-hub.github.io/">
+<style>
+:root{
+  --navy:#14314f; --navy-2:#1b3a57; --gold:#c8a24a; --ink:#1f2933; --muted:#5b6b7a;
+  --line:#e3e7ec; --bg:#f6f7f9; --card:#ffffff; --green:#1e7a45; --green-bg:#e7f5ec;
+  --amber:#8a5a00; --amber-bg:#fdf1dc;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:16px;line-height:1.55}
+a{color:var(--navy-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}
+.head-in{display:flex;gap:24px;align-items:flex-start;padding:32px 0 22px}
+.head-txt{flex:1;min-width:0}
+h1{font-size:34px;line-height:1.15;margin:0 0 6px;color:var(--navy);letter-spacing:-.3px;font-weight:800}
+.sub{color:var(--muted);font-size:15px;margin:0 0 10px}
+.contact{font-size:14.5px;color:#33414f}
+.contact a{color:var(--navy-2);font-weight:600}
+.contact .sep{color:#c3cad2;padding:0 7px}
+.photo{width:104px;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:0 0 auto}
+main{padding:26px 0 10px}
+section{margin:0 0 26px}
+h2{font-size:13.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy);
+  margin:0 0 12px;padding-bottom:7px;border-bottom:2px solid var(--gold);font-weight:800}
+.job{margin:0 0 16px}
+.job h3{font-size:17px;margin:0;color:var(--navy);font-weight:800}
+.job .role{font-style:italic;color:#46586a;font-size:14.5px;margin:1px 0 5px}
+ul.bul{margin:0;padding-left:18px}
+ul.bul li{margin:2px 0;font-size:15px}
+.workitem{font-size:15px;margin:0 0 9px}
+.workitem b{color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px 26px;font-size:15px}
+.line{font-size:15px;margin:0 0 5px}
+.line b{color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{border-top:1px solid var(--line)}
+.plist li:first-child{border-top:0}
+.plist a{display:flex;align-items:center;gap:14px;padding:14px 4px;font-size:16.5px;font-weight:700;color:var(--navy)}
+.plist a:hover{text-decoration:none;background:#fafbfc}
+.plist .name{flex:1;min-width:0}
+.plist .arrow{color:#b9c2cb;font-size:18px;font-weight:400}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;
+  padding:5px 11px;border-radius:999px;white-space:nowrap;letter-spacing:.2px}
+.badge.done{background:var(--green-bg);color:var(--green);border:1px solid #c6e6d2}
+.badge.wip{background:var(--amber-bg);color:var(--amber);border:1px solid #f0dcb4}
+.badge .ar{font-weight:600;opacity:.95}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 40px;color:var(--muted);font-size:13.5px}
+.crumb{padding:16px 0 0;font-size:14px}
+.crumb a{color:var(--muted)}
+.phero{background:#fff;border-bottom:1px solid var(--line);padding:26px 0 22px}
+.phero h1{font-size:30px;margin-bottom:8px}
+.phero .badge{margin-top:4px}
+.lead{font-size:16.5px;color:#33414f;margin:14px 0 0;max-width:70ch}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin:0;padding:0;list-style:none}
+.feat li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-size:14.7px}
+.feat li b{display:block;color:var(--navy);font-size:14.5px;margin-bottom:3px}
+.links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:14.5px;
+  padding:11px 18px;border-radius:9px;border:1px solid var(--navy)}
+.btn:hover{background:#0e2539;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--navy);border-color:#cfd7df}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+@media (max-width:640px){
+  .head-in{flex-direction:row-reverse;gap:14px;padding:22px 0 18px}
+  .photo{width:78px;height:98px}
+  h1{font-size:26px}
+  .grid2,.feat{grid-template-columns:1fr}
+  .plist a{flex-wrap:wrap;gap:8px}
+  .plist .arrow{display:none}
+}
+
+</style>
+</head>
+<body>
+
+<header class="phero"><div class="wrap">
+  <div class="crumb"><a href="index.html">&larr; Eslam Abdelhamid &middot; CV</a></div>
+  <h1>SchoolCall</h1>
+  <p class="sub" style="margin:0 0 10px">Staff paging and messaging app for schools.</p>
+  <span class="badge done">&#10003; Completed <span class="ar">&middot; تم الانتهاء منه</span></span>
+  <p class="lead">SchoolCall lets a teacher call any staff member by name or role and say where they are needed, and send messages to one person or a whole group. The called person gets a notification on the phone and marks the call as done when it is handled.</p>
+</div></header>
+<main><div class="wrap">
+
+<section>
+  <h2>Features</h2>
+  <ul class="feat">
+      <li><b>Call by name or role</b>Pick the person from the staff list, add the location (floor, room, lab) and call. The call shows on their phone with the location.</li>
+      <li><b>Instant or scheduled calls</b>Call now, or set a date and time and let the system send it. If the connection is down at that moment it sends when it comes back, otherwise the call is marked as missed.</li>
+      <li><b>Messages to people and groups</b>Send a message to one staff member or to a group, with a notification on arrival.</li>
+      <li><b>Received and Sent logs</b>Two separate logs with delivery status, so the sender knows the message arrived and the receiver knows what is waiting.</li>
+      <li><b>Done button and filters</b>Mark a call as done, then filter calls (done / not done) and messages (unanswered) to see what is still open.</li>
+      <li><b>Own notification tone</b>A custom tone recorded by the school can be the default for calls and messages; each teacher can pick a phone tone instead.</li>
+      <li><b>History and reports</b>Full history kept in a database, with CSV export, backup and restore for end-of-term reports.</li>
+      <li><b>Works on the local network and over the internet</b>Runs on a normal Windows PC on the same network, and keeps working from another network through Tailscale. No monthly hosting cost.</li>
+      <li><b>Simple, safe accounts</b>Login with a connection code, number and PIN; password change on first login, lockout and session revoke by the admin.</li>
+      <li><b>Data control</b>Messages that nobody received are deleted after 90 days and the admin log after one year, so the database stays small and clean.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Who it is for</h2>
+  <p class="line">Schools, institutes and small organisations that need to page staff between rooms and floors without buying a hardware paging system.</p>
+</section>
+
+<section>
+  <h2>Links</h2>
+  <div class="links">
+    <a class="btn" href="mailto:plutomanpluto@gmail.com?subject=SchoolCall">Ask for the app</a>
+    <a class="btn ghost" href="https://github.com/eslam-work-hub" target="_blank" rel="noopener">GitHub profile</a>
+  </div>
+  <p class="note">Android app and Windows server package available on request. The source code is in a private GitHub repository.</p>
+</section>
+
+</div></main>
+<footer><div class="wrap">Eslam Abdelhamid &middot; IT Specialist &middot; Behera, Egypt &middot; <a href="https://eslam-work-hub.github.io/">eslam-work-hub.github.io</a></div></footer>
+</body>
+</html>
