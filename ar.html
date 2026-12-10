@@ -97,6 +97,13 @@ html[dir="rtl"] ul.bul{padding-left:0;padding-right:18px}
 html[dir="rtl"] .plist .arrow{transform:scaleX(-1)}
 html[dir="rtl"] .phero h1{font-size:29px}
 
+
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.contact .sep{display:none}
+.contact>*{white-space:nowrap}
+@media (max-width:640px){
+  .contact{flex-direction:column;align-items:flex-start;gap:3px}
+}
 </style>
 </head>
 <body>
